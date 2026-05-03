@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+/* ===== Apple Design System: Theme Variables ===== */
+
+/* Dark mode — macOS Sonoma / Sequoia inspired */
+:root, [data-theme="dark"] {
+  --bg-body: #1c1c1e;
+  --bg-sidebar: rgba(28, 28, 30, 0.85);
+  --bg-notelist: rgba(30, 30, 32, 0.6);
+  --bg-surface: #2c2c2e;
+  --bg-elevated: #3a3a3c;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-hover-soft: rgba(255, 255, 255, 0.04);
+  --bg-active: rgba(0, 122, 255, 0.18);
+  --bg-input: rgba(118, 118, 128, 0.12);
+  --bg-card: #2c2c2e;
+  --bg-code: #1c1c1e;
+  --bg-toolbar: rgba(28, 28, 30, 0.9);
+
+  --border-default: rgba(84, 84, 88, 0.36);
+  --border-strong: rgba(84, 84, 88, 0.6);
+  --border-input: rgba(84, 84, 88, 0.36);
+  --border-separator: rgba(84, 84, 88, 0.18);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(235, 235, 245, 0.85);
+  --text-tertiary: rgba(235, 235, 245, 0.55);
+  --text-muted: rgba(235, 235, 245, 0.35);
+  --text-faint: rgba(235, 235, 245, 0.2);
+
+  --accent: #0a84ff;
+  --accent-hover: #409cff;
+  --accent-soft: rgba(10, 132, 255, 0.14);
+  --accent-text: #64b5ff;
+
+  --purple: #bf5af2;
+  --purple-soft: rgba(191, 90, 242, 0.14);
+  --purple-text: #d580ff;
+
+  --orange: #ff9f0a;
+  --orange-soft: rgba(255, 159, 10, 0.14);
+
+  --green: #30d158;
+  --red-text: #ff453a;
+
+  --scrollbar-thumb: rgba(235, 235, 245, 0.15);
+  --scrollbar-thumb-hover: rgba(235, 235, 245, 0.25);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+/* Light mode — macOS Sonoma inspired */
+[data-theme="light"] {
+  --bg-body: #f2f2f7;
+  --bg-sidebar: rgba(255, 255, 255, 0.82);
+  --bg-notelist: rgba(255, 255, 255, 0.7);
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-hover-soft: rgba(0, 0, 0, 0.025);
+  --bg-active: rgba(0, 122, 255, 0.12);
+  --bg-input: rgba(118, 118, 128, 0.08);
+  --bg-card: #ffffff;
+  --bg-code: #f2f2f7;
+  --bg-toolbar: rgba(242, 242, 247, 0.95);
+
+  --border-default: rgba(60, 60, 67, 0.12);
+  --border-strong: rgba(60, 60, 67, 0.2);
+  --border-input: rgba(60, 60, 67, 0.12);
+  --border-separator: rgba(60, 60, 67, 0.06);
+
+  --text-primary: #1c1c1e;
+  --text-secondary: rgba(60, 60, 67, 0.85);
+  --text-tertiary: rgba(60, 60, 67, 0.55);
+  --text-muted: rgba(60, 60, 67, 0.35);
+  --text-faint: rgba(60, 60, 67, 0.18);
+
+  --accent: #007aff;
+  --accent-hover: #0071e3;
+  --accent-soft: rgba(0, 122, 255, 0.1);
+  --accent-text: #007aff;
+
+  --purple: #af52de;
+  --purple-soft: rgba(175, 82, 222, 0.1);
+  --purple-text: #af52de;
+
+  --orange: #ff9500;
+  --orange-soft: rgba(255, 149, 0, 0.1);
+
+  --green: #34c759;
+  --red-text: #ff3b30;
+
+  --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+body {
+  background: var(--bg-body);
+  color: var(--text-secondary);
+}
+
+/* ===== Scrollbar (Apple-style thin) ===== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+.editor-scroll { scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; }
+
+/* ===== Selection ===== */
+::selection { background: rgba(10, 132, 255, 0.3); }
+
+/* ===== Prose Editor (Apple Notes style) ===== */
+.prose-editor .ProseMirror {
+  outline: none;
+  min-height: 300px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+}
+
+.prose-editor .ProseMirror p { margin: 0 0 0.6em; }
+
+.prose-editor .ProseMirror h1 {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 1.4em 0 0.4em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.prose-editor .ProseMirror h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: var(--text-primary);
+  margin: 1.2em 0 0.35em;
+  letter-spacing: -0.015em;
+}
+.prose-editor .ProseMirror h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 1em 0 0.3em;
+}
+
+.prose-editor .ProseMirror strong { color: var(--text-primary); font-weight: 600; }
+.prose-editor .ProseMirror em { color: var(--text-secondary); font-style: italic; }
+.prose-editor .ProseMirror s { color: var(--text-muted); text-decoration: line-through; }
+
+/* Links */
+.prose-editor .ProseMirror a,
+.prose-editor .ProseMirror .note-link {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+}
+
+/* Highlight */
+.prose-editor .ProseMirror mark {
+  background: rgba(255, 159, 10, 0.2);
+  color: var(--text-primary);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Code inline */
+.prose-editor .ProseMirror code {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+  font-size: 0.85em;
+  letter-spacing: 0;
+}
+
+/* Code block */
+.prose-editor .ProseMirror pre,
+.prose-editor .ProseMirror .code-block {
+  background: var(--bg-code);
+  border: 1px solid var(--border-separator);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+.prose-editor .ProseMirror pre code {
+  background: none;
+  color: var(--text-secondary);
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Blockquote */
+.prose-editor .ProseMirror blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1em 0;
+  padding: 0.5em 1em;
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-tertiary);
+}
+.prose-editor .ProseMirror blockquote p { margin: 0; }
+
+/* Lists */
+.prose-editor .ProseMirror ul,
+.prose-editor .ProseMirror ol {
+  padding-left: 1.5rem;
+  margin: 0.5em 0;
+}
+.prose-editor .ProseMirror li { margin: 0.15em 0; }
+.prose-editor .ProseMirror ul li::marker { color: var(--accent); }
+.prose-editor .ProseMirror ol li::marker { color: var(--accent-text); font-weight: 600; }
+
+/* Task list — Apple-style checkbox */
+.prose-editor .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+.prose-editor .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.35em 0;
+}
+.prose-editor .ProseMirror ul[data-type="taskList"] li input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--text-muted);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+.prose-editor .ProseMirror ul[data-type="taskList"] li input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.prose-editor .ProseMirror ul[data-type="taskList"] li input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px; top: 2px;
+  width: 5px; height: 8px;
+  border: solid white;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.prose-editor .ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Image */
+.prose-editor .ProseMirror .note-image,
+.prose-editor .ProseMirror img {
+  max-width: 100%;
+  border-radius: var(--radius-lg);
+  margin: 0.5em 0;
+}
+
+/* Horizontal rule */
+.prose-editor .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border-separator);
+  margin: 1.5em 0;
+}
+
+/* Placeholder */
+.prose-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-faint);
+  pointer-events: none;
+  height: 0;
+}
